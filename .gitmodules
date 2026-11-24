@@ -1,0 +1,6 @@
+[submodule "CAS-API"]
+	path = CAS-API
+	url = https://dev.azure.com/caseys01/ICX-CIP/_git/CAS-API
+[submodule "CAS-API-remote"]
+	path = CAS-API-remote
+	url = https://caseys01@dev.azure.com/caseys01/ICX-CIP/_git/CAS-API
