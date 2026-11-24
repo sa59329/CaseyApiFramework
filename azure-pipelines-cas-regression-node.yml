@@ -1,0 +1,46 @@
+parameters:
+  - name: environment
+    displayName: Environment
+    type: string
+    default: 'Qa'
+    values:
+      - 'Dev'
+      - 'Qa'
+  - name: runRegressionTest
+    displayName: Run Regression Test
+    type: boolean
+    default: true
+
+trigger: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  - template: CAS-API/pipeline/variables/global.yml
+  - template: CAS-API/pipeline/variables/${{ lower(parameters.environment) }}.yml
+
+stages:
+  - stage: Run_Node_Regression_Tests
+    displayName: Run Node/Playwright Regression Tests (${{ parameters.environment }})
+    condition: succeeded()
+    jobs:
+      - job: Run_Regression
+        displayName: Execute Regression Tests
+        variables:
+          - template: CAS-API/pipeline/variables/global.yml
+          - template: CAS-API/pipeline/variables/${{ lower(parameters.environment) }}.yml
+          - group: CasApi-${{ lower(parameters.environment) }}
+        steps:
+          - template: CAS-API/pipeline/templates/api-regression-test-node.yml
+            parameters:
+              environment: ${{ parameters.environment }}
+              serviceConnection: ${{ variables.serviceConnection }}
+              runRegressionTest: ${{ parameters.runRegressionTest }}
+              apiBaseUrl: ${{ variables.regressionApiBaseUrl }}
+              tokenUrl: ${{ variables.tokenUrl }}
+              cosmosAccountName: ${{ variables.cosmosAccountName }}
+              cosmosDbName: ${{ variables.cosmosDbName }}
+              cosmosDbJournalContainerName: ${{ variables.cosmosDbJournalContainerName }}
+              rawStorageEndpoint: ${{ variables.rawStorageEndpoint }}
+              failedProcessingContainer: ${{ variables.failedProcessingContainer }}

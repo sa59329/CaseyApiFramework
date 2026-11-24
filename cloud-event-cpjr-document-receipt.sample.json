@@ -1,0 +1,19 @@
+{
+  "specversion": "1.0",
+  "id": "REPLACE-WITH-CLOUD-EVENT-ID",
+  "source": "raw-artifacts/cpjr",
+  "type": "Caseys.CAS.Common.EventHub.Models.DocumentReceiptEvent",
+  "subject": "CPJR XML",
+  "time": "2026-08-28T12:00:00Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "id": "REPLACE-WITH-DOCUMENT-RECEIPT-ID",
+    "correlationId": "REPLACE-WITH-CORRELATION-ID",
+    "locationId": "2243",
+    "organizationId": "REPLACE-WITH-ORGANIZATION-ID",
+    "storagePath": "REPLACE-WITH-BLOB-PATH/cpjr.xml",
+    "version": "3.4",
+    "contentMd5": "REPLACE-WITH-MD5-OF-BLOB-CONTENT",
+    "contentSha256": ""
+  }
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NAXML-POSJournal version="3.4" release="3.4.0">
+  <TransmissionHeader>
+    <StoreLocationID>6511</StoreLocationID>
+    <VendorName>Gilbarco-VeederRoot</VendorName>
+    <VendorModelVersion>24.04.23.01</VendorModelVersion>
+  </TransmissionHeader>
+  <JournalReport>
+    <JournalHeader>
+      <ReportSequenceNumber>1001</ReportSequenceNumber>
+      <PrimaryReportPeriod>2</PrimaryReportPeriod>
+      <SecondaryReportPeriod>0</SecondaryReportPeriod>
+      <BeginDate>2026-10-23</BeginDate>
+      <BeginTime>00:00:01</BeginTime>
+      <EndDate>2100-01-01</EndDate>
+      <EndTime>00:00:00</EndTime>
+    </JournalHeader>
+    <SaleEvent>
+      <EventSequenceID>1</EventSequenceID>
+      <TrainingModeFlag value="no" />
+      <CashierID>71</CashierID>
+      <RegisterID>1</RegisterID>
+      <TillID>0108</TillID>
+      <OutsideSalesFlag value="no" />
+      <TransactionID>9989</TransactionID>
+      <EventStartDate>2026-10-23</EventStartDate>
+      <EventStartTime>10:40:00</EventStartTime>
+      <EventEndDate>2026-10-23</EventEndDate>
+      <EventEndTime>10:40:30</EventEndTime>
+      <BusinessDate>2026-10-23</BusinessDate>
+      <ReceiptDate>2026-10-23</ReceiptDate>
+      <ReceiptTime>10:40:30</ReceiptTime>
+      <OfflineFlag value="no" />
+      <SuspendFlag value="yes" />
+      <TransactionDetailGroup>
+        <TransactionLine status="normal">
+          <FuelPrepayLine>
+            <FuelPositionID>4</FuelPositionID>
+            <SalesAmount>20.00</SalesAmount>
+          </FuelPrepayLine>
+        </TransactionLine>
+        <TransactionLine status="normal">
+          <TenderInfo>
+            <Tender>
+              <TenderCode>creditCards</TenderCode>
+              <TenderSubCode>generic</TenderSubCode>
+            </Tender>
+            <TenderAmount>20.00</TenderAmount>
+            <ChangeFlag value="no" />
+          </TenderInfo>
+        </TransactionLine>
+      </TransactionDetailGroup>
+      <TransactionSummary>
+        <TransactionTotalGrossAmount>20.00</TransactionTotalGrossAmount>
+        <TransactionTotalNetAmount>20.00</TransactionTotalNetAmount>
+        <TransactionTotalTaxSalesAmount>0</TransactionTotalTaxSalesAmount>
+        <TransactionTotalTaxExemptAmount>0</TransactionTotalTaxExemptAmount>
+        <TransactionTotalTaxNetAmount>0</TransactionTotalTaxNetAmount>
+        <TransactionTotalGrandAmount direction="Collected">20.00</TransactionTotalGrandAmount>
+      </TransactionSummary>
+    </SaleEvent>
+  </JournalReport>
+</NAXML-POSJournal>

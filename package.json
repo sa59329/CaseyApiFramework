@@ -1,0 +1,46 @@
+{
+  "name": "caseyapiframework",
+  "version": "1.0.0",
+  "description": "Playwright API framework for converted CAS regression tests",
+  "main": "index.js",
+  "scripts": {
+    "test": "dotenv -e .env -- node node_modules/@playwright/test/cli.js test",
+    "test:cas-regression:converted": "npm run test:cas-regression:converted:stable",
+    "test:cas-regression:converted:fast": "dotenv -e .env -- node node_modules/@playwright/test/cli.js test tests/cas-regression.test.ts --project \"API Tests\" --workers 6 --timeout 120000",
+    "test:cas-regression:converted:stable": "dotenv -e .env -- node node_modules/@playwright/test/cli.js test tests/cas-regression.test.ts --project \"API Tests\" --workers 4 --timeout 180000",
+    "test:cas-regression:single": "npm run test:cas-regression:single:stable --",
+    "test:cas-regression:single:fast": "dotenv -e .env -- node node_modules/@playwright/test/cli.js test tests/cas-regression.test.ts --project \"API Tests\" --workers 1 --timeout 120000 --grep",
+    "test:cas-regression:single:stable": "dotenv -e .env -- node node_modules/@playwright/test/cli.js test tests/cas-regression.test.ts --project \"API Tests\" --workers 1 --timeout 180000 --grep",
+    "test:cas:xunit:list": "node ./scripts/run-cas-regression.js --mode list",
+    "test:cas:xunit:full": "node ./scripts/run-cas-regression.js --mode full",
+    "test:cas:xunit:single": "node ./scripts/run-cas-regression.js --mode single --useCase PUC00001-SID00001",
+    "test:cas:xunit:full:summary": "node ./scripts/run-cas-regression.js --mode full && node ./scripts/summarize-cas-regression-trx.js",
+    "test:cas:xunit:single:summary": "node ./scripts/run-cas-regression.js --mode single --useCase PUC00001-SID00001 && node ./scripts/summarize-cas-regression-trx.js",
+    "test:cas:xunit:summary": "node ./scripts/summarize-cas-regression-trx.js",
+    "setup:cas:nuget": "node ./scripts/setup-cas-nuget-auth.js",
+    "test:operation": "dotenv -e .env -- node node_modules/@playwright/test/cli.js test tests/api-operation.spec.ts",
+    "test:report": "node node_modules/@playwright/test/cli.js show-report reports/html",
+    "test:headed": "dotenv -e .env -- node node_modules/@playwright/test/cli.js test --reporter=list",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit"
+  },
+  "keywords": [
+    "playwright",
+    "api",
+    "regression",
+    "testing"
+  ],
+  "author": "Casey",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@azure/cosmos": "^4.10.0",
+    "@azure/identity": "^4.13.2",
+    "@azure/storage-blob": "^12.33.0",
+    "@playwright/test": "^1.62.0",
+    "@types/node": "^26.1.1",
+    "dotenv": "^17.4.2",
+    "dotenv-cli": "^11.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2"
+  }
+}
